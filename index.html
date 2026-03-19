@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨哲 - AI产品经理简历</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-yellow: #FFD700;
+            --primary-black: #000000;
+            --secondary-gray: #333333;
+            --light-gray: #f5f5f5;
+            --text-white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--primary-black);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            width: 100vw;
+            padding: 40px;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        /* 左侧个人经历 */
+        .left-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .personal-info {
+            margin-bottom: 40px;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .name {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary-yellow);
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .timeline {
+            flex: 1;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-yellow);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-right: 20px;
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-yellow);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2);
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            color: var(--primary-yellow);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .timeline-company {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 12px;
+        }
+
+        .timeline-achievements {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+
+        .achievement-item {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .achievement-item::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-yellow);
+            font-weight: bold;
+        }
+
+        /* 中间业务能力展示 */
+        .middle-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .personal-features-section {
+            animation: fadeInUp 1s ease-out 0.5s;
+            animation-fill-mode: both;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--primary-yellow);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-yellow);
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+            border-color: var(--primary-yellow);
+        }
+
+        .feature-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-yellow);
+        }
+
+        .feature-description {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.4;
+        }
+
+        .projects-section {
+            animation: fadeInUp 1s ease-out 0.7s;
+            animation-fill-mode: both;
+        }
+
+        .projects-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .projects-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-yellow);
+        }
+
+        .project-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-right: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .project-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 32px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-yellow);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2);
+        }
+
+        .project-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+            border-color: var(--primary-yellow);
+        }
+
+        .project-date {
+            font-size: 14px;
+            color: var(--primary-yellow);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .project-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-content {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.4;
+        }
+
+        /* 右侧AI对话 */
+        .right-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-height: 600px;
+        }
+
+        .ai-chat {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            animation: fadeInRight 1s ease-out 0.9s;
+            animation-fill-mode: both;
+            min-height: 500px;
+        }
+
+        /* PC端固定AI对话位置 */
+        @media (min-width: 1024px) {
+            .right-section {
+                position: sticky;
+                top: 40px;
+                align-self: flex-start;
+                height: calc(100vh - 80px);
+            }
+            
+            .ai-chat {
+                height: 100%;
+            }
+        }
+
+        .ai-chat iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .ai-chat-header {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-yellow);
+        }
+
+        /* 动画效果 */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 悬浮AI按钮 */
+        .ai-float-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 100px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-yellow);
+            color: var(--primary-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .ai-float-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(255, 215, 0, 0.6);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+                overflow-y: auto;
+                padding: 20px;
+                gap: 30px;
+            }
+
+            .left-section,
+            .middle-section,
+            .right-section {
+                width: 100%;
+            }
+
+            .ai-chat {
+                height: 600px;
+                order: 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                gap: 20px;
+            }
+
+            .name {
+                font-size: 36px;
+            }
+
+            .title {
+                font-size: 20px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .timeline {
+                padding-left: 20px;
+            }
+
+            .timeline-item::before {
+                left: -26px;
+            }
+
+            .projects-timeline {
+                padding-left: 20px;
+            }
+
+            .project-item::before {
+                left: -26px;
+            }
+        }
+
+        /* 大屏幕隐藏悬浮按钮 */
+        @media (min-width: 1024px) {
+            .ai-float-btn {
+                display: none !important;
+            }
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-yellow);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e6c200;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧个人经历 -->
+        <div class="left-section">
+            <div class="personal-info">
+                <div class="name">杨哲</div>
+                <div class="title">AI产品经理</div>
+                <div class="contact-info">
+                    <p>出生年月: 1993.11</p>
+                    <p>电话: 13922491812</p>
+                    <p>邮箱: 596608848@qq.com</p>
+                    <p>教育背景: 广东金融学院 (2012.09-2016.06) 投资学（本科）</p>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2024.12 - 至今</div>
+                    <div class="timeline-title">AI产品经理</div>
+                    <div class="timeline-company">美宜佳控股有限公司</div>
+                    <div class="timeline-achievements">
+                        <div class="achievement-item">AI需求分析：对接业务与业务ITBP，挖掘业务需求痛点和传统系统的智能化痛点，转化成AI产品需求</div>
+                        <div class="achievement-item">AI产品设计：根据AI需求分析，提炼AI产品需求，设计AI产品，输出AI产品设计文档，利用Coze或火山Hiagent搭建Agent产品Demo</div>
+                        <div class="achievement-item">AI产品落地与优化：与算法工程师、AI应用工程师和程序员沟通需求，配合完成数据治理、特征工程、RAG切分、Prompt设计等工作</div>
+                        <div class="achievement-item">项目落地：制定版本迭代计划，协调开发和测试资源，跟进需求进度，确保版本按时按质上线</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2023.06 - 2024.12</div>
+                    <div class="timeline-title">财经ITBP</div>
+                    <div class="timeline-company">美宜佳控股有限公司</div>
+                    <div class="timeline-achievements">
+                        <div class="achievement-item">财经数字化规划与变革管理：基于集团战略，参与总部财经风控中心的集团管控业务蓝图设计</div>
+                        <div class="achievement-item">集成架构设计：设计项目和系统的集成架构，输出IT解决方案与系统集成架构方案4A文档</div>
+                        <div class="achievement-item">端到端项目管理：负责大型财经项目的端到端管理，确保IT子项目目标与业务父项目对齐</div>
+                        <div class="achievement-item">主导财务AI审单落地：运用Agent智能体平台，LLM，OCR和规则引擎，实现公司首个智能体项目落地</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2023.03 - 2023.06</div>
+                    <div class="timeline-title">高级财务产品经理</div>
+                    <div class="timeline-company">冠德信息科技有限公司</div>
+                    <div class="timeline-achievements">
+                        <div class="achievement-item">财务中台规划：负责中石化油品业务和易捷便利店业务的财务中台产品的需求分析与挖掘</div>
+                        <div class="achievement-item">需求挖掘与规划：深度对接总部指派的各分公司的核心财务人员，挖掘当前系统中使用的痛点</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2020.12 - 2023.03</div>
+                    <div class="timeline-title">财务产品经理</div>
+                    <div class="timeline-company">蓝月亮（中国）实业有限公司</div>
+                    <div class="timeline-achievements">
+                        <div class="achievement-item">财务系统规划：负责蓝月亮FNC财务中台的架构设计和功能规划，涵盖多个财务模块</div>
+                        <div class="achievement-item">需求挖掘与规划：深度对接业务、财务、电商等部门，挖掘痛点，规划需求池并确定优先级</div>
+                        <div class="achievement-item">项目管理：与技术开发人员沟通需求协助实现功能需求与产品目标，跟进与管理产品研发进度</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2017.03 - 2020.12</div>
+                    <div class="timeline-title">产品经理</div>
+                    <div class="timeline-company">广州将军信息科技有限公司</div>
+                    <div class="timeline-achievements">
+                        <div class="achievement-item">财经资讯产品设计：负责大牛市APP需求分析，产品设计，需求管理与落地等工作</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中间个人特点和项目经历 -->
+        <div class="middle-section">
+            <div class="personal-features-section">
+                <h2 class="section-title">个人特点</h2>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-name">AI产品经验</div>
+                        <div class="feature-description">从事9年产品经验，同时具备C端+B端+AI相关产品经验，有企业内部Agent产品落地经验，相信AI和Agent是未来的趋势。</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-name">AI热情与转型</div>
+                        <div class="feature-description">对AI有高度热情，选择从传统B端产品经理往AI产品经理方向转型，积极学习AI相关技术和应用。</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-name">技术理解能力</div>
+                        <div class="feature-description">良好的技术理解能力，能阅读接口文档，懂得基础硬件知识，主动了解与学习产品实现相关的技术。</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-name">项目管理能力</div>
+                        <div class="feature-description">PMP证书持证人，运用项目管理知识对项目进行管理，对自研产品进行敏捷开发管理。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="projects-section">
+                <h2 class="section-title">项目经历</h2>
+                <div class="projects-timeline">
+                    <div class="project-item">
+                        <div class="project-date">2025.6 - 至今</div>
+                        <div class="project-name">门店导购Agent</div>
+                        <div class="project-content">
+                            基于公司无人门店的战略规划，配合打造智能自助收银机，通过语音交互方式分析顾客购物需求，提升门店销售成功率。挖掘门店导购和销售智能化场景，深入研究门店服务工作方法，梳理工作流和知识库，结合门店营销场景和会员历史销售数据为顾客提供智能化门店销售服务。设计以语音为交互模式的智能体Agent，接入美宜佳MPOS系统，运用Rag技术将门店销售话术知识库转化智能体对话为顾客提供销售服务。
+                        </div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-date">2025.2 - 至今</div>
+                        <div class="project-name">智能客服Agent-小佳</div>
+                        <div class="project-content">
+                            美宜佳有40000+家门店，全国第一，作为平台侧需要对加盟商、经营者、合作商、消费者进行客户维护。挖掘美宜佳客服工作场景和流程，根据服务对象梳理客服工作SOP，整理沉淀客服知识库，设计智能体工作流程。搭建美宜佳统一客服智能体，根据客服对象划分出加盟者、经营者、消费者、合作商等四个核心工作流，运用prompt定义四类客服角色，通过意图识别和应用入口智能区分用户类型。
+                        </div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-date">2024.6 - 至今</div>
+                        <div class="project-name">报销智能问询Agent</div>
+                        <div class="project-content">
+                            公司报销项目多且填写要求高，对私对公报销频率高，问询工作占有费用会计和行政工作量大。深入公司差旅报销员工问询场景，与财务和行政共同梳理差旅和报销制度和问题知识库，利用智能体RAG技术与LLM大模型实现报销智能问询Agent。通过业务调研，梳理出报销知识库、差旅知识库、费旅系统操作指南与各大区差旅报销制度，按知识库的问题以及制度类型对知识库进行切分。
+                        </div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-date">2024.6 - 至今</div>
+                        <div class="project-name">财务智能审单Agent</div>
+                        <div class="project-content">
+                            财务有大量对账单、报销单的审单工作，工作内容可标准化且重复性高。深入财务审单工作场景，识别财务各领域的审单工作痛点，将财务审单工作流程转化为AgentWorkflow，通过搭建可复用的财务审单智能体。搭建财务智能审单平台，用于对接各类财务单据并作为输入项映射给Agent，维护审单工作的system prompt，提供API给Agent调用，对接Agent审单结果并回写给财务系统。
+                        </div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-date">2023.12 - 2024.6</div>
+                        <div class="project-name">美宜佳资金管理平台一期</div>
+                        <div class="project-content">
+                            为落实集团资金集中管控战略，主导从0到1引入并实施大型资金管理平台，旨在统一管理全集团超过130家公司、6大业态的资金账户与交易。负责资金管理平台业务蓝图规划，诊断资金计划弱、头寸分散、账户管控难、数据不统一等痛点，推动项目立项。主导业务/应用/数据/技术架构设计，完成银企直联、费控、MFS结算、内部业务系统的集成方案与接口规划。
+                        </div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-date">2023.12 - 2024.6</div>
+                        <div class="project-name">美宜佳智慧税务管理系统</div>
+                        <div class="project-content">
+                            为应对集团化税务风险，从0到1搭建统一税务中台，实现自动化报税与风险监控。基于业务蓝图，完成税务平台数字化蓝图设计，输出涵盖纳税申报、进销项发票管理、风险报告等的产品路线图。主导输出4A架构方案，设计税务中台与金蝶EAS、业务系统的集成接口，实现数据自动采集与加工。
+                        </div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-date">2023.6 - 2024.6</div>
+                        <div class="project-name">美宜佳费控+商旅平台项目</div>
+                        <div class="project-content">
+                            通过替换旧系统与引入SaaS平台，重构全集团报销与商旅流程，旨在提升员工体验、实现成本节约与合规管控。主导业务流程变革分析，将150余条分散报销流程整合至32条标准化流程，并设计新平台与财务、HR、合同等系统的集成架构。搭建财务审单Agent和报销问询Agent，通过火山引擎Hi-agent搭建企业级智能体。
+                        </div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-date">2023.6 - 2024.6</div>
+                        <div class="project-name">美宜佳便利店MFS结算系统</div>
+                        <div class="project-content">
+                            负责公司核心自研财务结算系统的持续迭代与优化，保障全国超40000家便利店应收应付业务的稳定、高效运转。每月对接财务与业务部门，收集痛点，规划需求池与迭代排期，采用敏捷开发模式保障系统持续稳定运行。负责门店结算和供应商结算功能模块的迭代，包括门店投资款、货款，返利结算，自动生成应收凭证等功能。
+                        </div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-date">2020.12 - 2023.5</div>
+                        <div class="project-name">蓝月亮财务报账系统</div>
+                        <div class="project-content">
+                            蓝月亮FNC财务中台作为财务中间平台联通业务与ERP系统，实现财务自动化。财务中台上接业务系统、OA审批、人资系统，下接SAP ERP系统，在财务中台按财务会计准则以及财务工作需求，自动化处理财务数据，生成会计凭证。独立负责收入核销、存货成本核算，发票、银企直联、费用计提、薪酬成本等多个核心模块的产品功能设计、原型制作及PRD撰写。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧AI对话区域 -->
+        <div class="right-section" id="ai-chat-section">
+            <div class="ai-chat">
+                <div class="ai-chat-header">AI对话助手</div>
+                <iframe
+                    src="https://udify.app/chatbot/EGZ3KIe5VA7HpIvY"
+                    style="width: 100%; height: 100%; min-height: 700px"
+                    frameborder="0"
+                    allow="microphone">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- 悬浮AI按钮 -->
+    <div class="ai-float-btn" onclick="scrollToAIChat()">AI</div>
+
+    <script>
+        // 滚动动效
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item, .feature-item, .project-item').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+
+        // 滚动到AI对话助手
+        function scrollToAIChat() {
+            const aiChatSection = document.getElementById('ai-chat-section');
+            if (aiChatSection) {
+                aiChatSection.scrollIntoView({ behavior: 'smooth' });
+                // 滚动后显示聊天窗口
+                if (window.cozeChatSDK) {
+                    window.cozeChatSDK.showChatWindow();
+                }
+            }
+        }
+
+
+    </script>
+</body>
+</html>
